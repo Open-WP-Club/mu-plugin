@@ -5,7 +5,7 @@
 - **Always active** - Cannot be deactivated from the WordPress admin
 - **Load automatically** - No activation required
 - **Load early** - Before regular plugins and themes
-- **No updates** - Must be manually updated (no auto-updates)
+- **No built-in updates** - WordPress does not update them by itself (see [Automatic updates](#automatic-updates) below)
 - **Single files only** - Each plugin must be a single PHP file (no subdirectories)
 
 ## Two ways to use it
@@ -40,6 +40,10 @@ Upload your chosen files to `wp-content/mu-plugins/` (see above). **Zero configu
 **Don't want a category?** Delete the folder, or list the folder name in `MU_DISABLED_PLUGINS`.
 
 A plugin that throws an error while loading is skipped and reported in the admin instead of taking the whole site down.
+
+## Automatic updates
+
+WordPress never updates MU-plugins, so normally you would have to copy new versions by hand. Our own [**plugin-hub**](https://github.com/Open-WP-Club/plugin-hub/) plugin takes care of this: it automatically keeps the MU plugins from this collection up to date, so you do not have to renew them manually.
 
 ## Updating the Plugin List
 
