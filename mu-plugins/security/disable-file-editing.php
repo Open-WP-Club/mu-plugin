@@ -6,10 +6,14 @@
  * Plugin name: Disable File Editing
  * Plugin URI: https://openwpclub.com
  * Description: Prevents editing of theme/plugin files from admin
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
  * Version: 1.0.0
  * Author: OpenWP Club
  * License: Apache-2.0
  */
+
+defined('ABSPATH') or die();
 
 // Disable file editing
 if (!defined('DISALLOW_FILE_EDIT')) {

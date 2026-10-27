@@ -32,13 +32,17 @@ add_filter(
             if ($image) {
                 $quality = (int) apply_filters('mu_jpeg_quality', 90);
                 imagejpeg($image, $file, $quality); // Re-save strips EXIF
-                imagedestroy($image);
+                if (PHP_VERSION_ID < 80000) {
+                    imagedestroy($image); // phpcs:ignore Generic.PHP.DeprecatedFunctions -- No-op since PHP 8.0, still needed on 7.4.
+                }
             }
         } elseif ($type === 'image/png' && function_exists('imagecreatefrompng')) {
             $image = @imagecreatefrompng($file);
             if ($image) {
                 imagepng($image, $file, 9);
-                imagedestroy($image);
+                if (PHP_VERSION_ID < 80000) {
+                    imagedestroy($image); // phpcs:ignore Generic.PHP.DeprecatedFunctions -- No-op since PHP 8.0, still needed on 7.4.
+                }
             }
         }
 

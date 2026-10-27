@@ -16,8 +16,8 @@
 
 defined('ABSPATH') or die();
 
-define('MU_PWRESET_MAX_ATTEMPTS', 5);
-define('MU_PWRESET_WINDOW', HOUR_IN_SECONDS);
+defined('MU_PWRESET_MAX_ATTEMPTS') or define('MU_PWRESET_MAX_ATTEMPTS', 5);
+defined('MU_PWRESET_WINDOW') or define('MU_PWRESET_WINDOW', HOUR_IN_SECONDS);
 
 /**
  * Get the requester's IP address.
@@ -29,11 +29,7 @@ define('MU_PWRESET_WINDOW', HOUR_IN_SECONDS);
  */
 function mu_pwreset_get_ip()
 {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-    $ip = apply_filters('mu_get_user_ip', $ip);
-    $ip = filter_var(trim($ip), FILTER_VALIDATE_IP);
-
-    return $ip ?: '0.0.0.0';
+    return mu_get_client_ip();
 }
 
 function mu_pwreset_transient_key($ip)

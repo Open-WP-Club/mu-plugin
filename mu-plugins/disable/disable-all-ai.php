@@ -14,6 +14,8 @@
  * Text Domain:       disable-ai-crawlers
  */
 
+defined('ABSPATH') or die();
+
 // Comprehensive list of known AI crawlers and bots
 // Last updated: September 2025
 const AI_CRAWLERS = [

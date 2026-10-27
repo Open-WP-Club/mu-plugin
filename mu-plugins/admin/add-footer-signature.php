@@ -14,6 +14,8 @@
  * Text Domain:       add-footer-signature
  */
 
+defined('ABSPATH') or die();
+
 add_action(
   'wp_footer',
   static function () {

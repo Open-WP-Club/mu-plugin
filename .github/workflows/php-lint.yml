@@ -5,11 +5,21 @@ on:
     branches: [ main, master ]
     paths:
       - 'mu-plugins/**/*.php'
+      - 'tests/**'
+      - 'scripts/check-headers.mjs'
+      - 'composer.json'
+      - 'phpunit.xml.dist'
+      - 'phpcs.xml.dist'
       - '.github/workflows/php-lint.yml'
   pull_request:
     branches: [ main, master ]
     paths:
       - 'mu-plugins/**/*.php'
+      - 'tests/**'
+      - 'scripts/check-headers.mjs'
+      - 'composer.json'
+      - 'phpunit.xml.dist'
+      - 'phpcs.xml.dist'
       - '.github/workflows/php-lint.yml'
   workflow_dispatch:
 
@@ -34,6 +44,19 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+          tools: composer
 
       - name: Lint MU plugins
         run: find mu-plugins -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Install dev dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Static safety checks (PHPCS)
+        run: vendor/bin/phpcs
+
+      - name: Unit tests
+        run: vendor/bin/phpunit
+
+      - name: Validate plugin headers
+        run: node scripts/check-headers.mjs

@@ -7,7 +7,7 @@
  * Version:           1.1.0
  * Author:            OpenWP Club
  * Author URI:        https://openwpclub.com
- * License:           GPL v2 or later
+ * License:           Apache-2.0
  * Text Domain:       disable-user-registration
  */
 

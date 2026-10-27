@@ -14,6 +14,8 @@
  * Text Domain:       disable-admin-new-user-email
  */
 
+defined('ABSPATH') or die();
+
 // Remove default new user notification (which notifies both admin and user)
 remove_action('register_new_user', 'wp_send_new_user_notifications');
 

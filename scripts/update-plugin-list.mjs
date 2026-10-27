@@ -8,7 +8,7 @@ const pluginsDirectory = path.join(repositoryRoot, 'mu-plugins');
 const readmePath = path.join(repositoryRoot, 'README.MD');
 const checkOnly = process.argv.includes('--check');
 
-const ignoredFiles = new Set(['index.php', '000-autoloader.php']);
+const ignoredFiles = new Set(['index.php', '000-autoloader.php', '000-helpers.php']);
 const fields = {
   name: /Plugin Name:\s*(.+)$/imu,
   description: /Description:\s*(.+)$/imu,

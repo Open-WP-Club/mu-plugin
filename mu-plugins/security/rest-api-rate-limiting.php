@@ -20,9 +20,9 @@ defined('ABSPATH') or die();
 /**
  * Configuration - adjust these values based on your needs
  */
-define('MU_RATE_LIMIT_GUEST', 60);           // Requests per window for guests
-define('MU_RATE_LIMIT_AUTHENTICATED', 200);  // Requests per window for logged-in users
-define('MU_RATE_LIMIT_WINDOW', 60);          // Window in seconds (1 minute)
+defined('MU_RATE_LIMIT_GUEST') or define('MU_RATE_LIMIT_GUEST', 60);                 // Requests per window for guests
+defined('MU_RATE_LIMIT_AUTHENTICATED') or define('MU_RATE_LIMIT_AUTHENTICATED', 200);  // Requests per window for logged-in users
+defined('MU_RATE_LIMIT_WINDOW') or define('MU_RATE_LIMIT_WINDOW', 60);                 // Window in seconds (1 minute)
 
 /**
  * Whitelist specific endpoints from rate limiting
@@ -46,7 +46,7 @@ function mu_rate_limit_get_whitelist()
  */
 function mu_rate_limit_get_ip()
 {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $ip = mu_get_client_ip();
 
     $ip = apply_filters('mu_rate_limit_get_ip', $ip);
 

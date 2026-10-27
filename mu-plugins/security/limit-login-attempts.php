@@ -18,26 +18,18 @@
 defined('ABSPATH') or die();
 
 // Configuration
-define('MU_LOGIN_ATTEMPTS_MAX', 4);
-define('MU_LOGIN_LOCKOUT_DURATION', 24 * HOUR_IN_SECONDS); // 24 hours
+defined('MU_LOGIN_ATTEMPTS_MAX') or define('MU_LOGIN_ATTEMPTS_MAX', 4);
+defined('MU_LOGIN_LOCKOUT_DURATION') or define('MU_LOGIN_LOCKOUT_DURATION', 24 * HOUR_IN_SECONDS); // 24 hours
 
 /**
  * Get the user's IP address.
  *
- * Defaults to REMOTE_ADDR to prevent spoofing via forged headers.
- * Sites behind a trusted reverse proxy (Cloudflare, nginx) can override
- * via the 'mu_get_user_ip' filter, e.g.:
- *   add_filter('mu_get_user_ip', fn() => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR']);
+ * Delegates to mu_get_client_ip() (REMOTE_ADDR unless a trusted proxy is
+ * configured with MU_TRUSTED_PROXIES / MU_TRUSTED_PROXY_HEADER).
  */
 function mu_get_user_ip()
 {
-  $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-
-  $ip = apply_filters('mu_get_user_ip', $ip);
-
-  $ip = filter_var(trim($ip), FILTER_VALIDATE_IP);
-
-  return $ip ?: '0.0.0.0';
+  return mu_get_client_ip();
 }
 
 /**

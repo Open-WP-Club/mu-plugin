@@ -5,10 +5,10 @@
  *
  * Plugin name:       Disable Plugin Update Checks
  * Plugin URI:        https://openwpclub.com
- * Description:       Disables automatic plugin update checks to reduce server load. Useful for managed/frozen environments where updates are controlled manually.
+ * Description:       Hides plugin updates and turns off plugin auto-updates. Useful for managed/frozen environments where updates are deployed through version control. WARNING: security patches are hidden too, so only use it when updates are applied some other way.
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0
  * Text Domain:       disable-plugin-update-checks
@@ -23,20 +23,9 @@ defined('ABSPATH') or die();
 add_filter('auto_update_plugin', '__return_false', PHP_INT_MAX);
 
 /**
- * Remove plugin update check from wp-cron
+ * Make the plugin update transient always empty
  */
-remove_action('load-update-core.php', 'wp_update_plugins');
 add_filter('pre_site_transient_update_plugins', '__return_null', PHP_INT_MAX);
-
-/**
- * Disable manual plugin update checks
- */
-add_filter(
-  'wp_update_plugins',
-  '__return_false',
-  PHP_INT_MAX,
-  0
-);
 
 /**
  * Clear existing plugin update data
@@ -69,8 +58,8 @@ add_action(
 add_filter(
   'wp_get_update_data',
   static function ($update_data) {
+    $update_data['counts']['total'] = max(0, $update_data['counts']['total'] - $update_data['counts']['plugins']);
     $update_data['counts']['plugins'] = 0;
-    $update_data['counts']['total'] = $update_data['counts']['total'] - $update_data['counts']['plugins'];
     return $update_data;
   },
   PHP_INT_MAX,
@@ -97,7 +86,7 @@ add_action(
     echo '<div class="notice notice-warning is-dismissible" id="plugin-updates-disabled-notice">
       <p>
         <strong>Plugin Update Checks Disabled:</strong> Automatic plugin update checks are turned off. 
-        You must manually check for and apply updates when needed.
+        Security fixes are not announced either, so make sure plugins are updated through another process.
       </p>
     </div>';
 
@@ -128,7 +117,7 @@ add_action(
 add_action(
   'wp_ajax_dismiss_plugin_updates_disabled_notice',
   static function () {
-    if (!wp_verify_nonce($_POST['nonce'] ?? '', 'plugin_updates_disabled_nonce')) {
+    if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'] ?? '')), 'plugin_updates_disabled_nonce')) {
       wp_die('Security check failed');
     }
 

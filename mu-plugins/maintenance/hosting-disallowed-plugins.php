@@ -24,6 +24,8 @@
  * WordPress.com: https://wordpress.com/support/plugins/incompatible-plugins/ - Last checked: Sept 18, 2025
  */
 
+defined('ABSPATH') or die();
+
 // Comprehensive list based on multiple hosting providers
 // Last updated: September 18, 2025
 const HOSTING_DISALLOWED_PLUGINS = [
@@ -253,6 +255,19 @@ const HOSTING_DISALLOWED_PLUGINS = [
   'wp-symposium-alerts',
 ];
 
+/**
+ * Whether a plugin slug is on the blocklist and not explicitly allowed.
+ *
+ *   define('MU_HOSTING_ALLOWED_PLUGINS', ['wp-rocket']);   // exceptions
+ *   define('MU_HOSTING_BLOCKLIST_MODE', 'report');         // warn only, never deactivate
+ */
+function mu_hosting_plugin_is_blocked(string $slug): bool
+{
+  $allowed = (array) mu_config('hosting_allowed_plugins', []);
+
+  return in_array($slug, HOSTING_DISALLOWED_PLUGINS, true) && !in_array($slug, $allowed, true);
+}
+
 // Deactivate disallowed plugins
 add_action(
   'plugin_loaded',
@@ -260,9 +275,11 @@ add_action(
     $plugin = plugin_basename($plugin_path);
     $plugin_slug = explode('/', $plugin)[0];
 
-    if (in_array($plugin_slug, HOSTING_DISALLOWED_PLUGINS, true)) {
-      require_once ABSPATH . 'wp-admin/includes/plugin.php';
-      deactivate_plugins([$plugin], true);
+    if (mu_hosting_plugin_is_blocked($plugin_slug)) {
+      if ('report' !== mu_config('hosting_blocklist_mode', 'enforce')) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        deactivate_plugins([$plugin], true);
+      }
 
       add_action(
         'admin_notices',
@@ -288,7 +305,7 @@ add_filter(
   static function ($allcaps, $caps, $args) {
     if (count($args) === 3 && $args[0] === 'activate_plugin') {
       $plugin_slug = explode('/', $args[2])[0];
-      if (in_array($plugin_slug, HOSTING_DISALLOWED_PLUGINS, true)) {
+      if (mu_hosting_plugin_is_blocked($plugin_slug) && 'report' !== mu_config('hosting_blocklist_mode', 'enforce')) {
         $allcaps['activate_plugins'] = false;
       }
     }

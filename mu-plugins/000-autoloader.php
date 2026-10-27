@@ -2,10 +2,12 @@
 /**
  * Plugin Name: MU-Plugins Autoloader
  * Description: Automatically loads all PHP files from all subdirectories
- * Version: 2.0.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
+ * Version: 2.1.0
  * Author: OpenWP Club
  * Author URI: https://openwpclub.com
- * License: GPL v2 or later
+ * License: Apache-2.0
  */
 
 // Prevent direct access
@@ -13,80 +15,107 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Shared helpers must exist before any plugin is loaded.
+require_once __DIR__ . '/000-helpers.php';
+
 /**
  * MU-Plugins Autoloader Class
  *
- * Automatically loads ALL PHP files from ALL subdirectories.
- * No configuration needed - just delete what you don't want.
+ * Loads every PHP file from every subdirectory. To skip plugins without
+ * deleting files (so updates do not bring them back), list them in wp-config.php:
  *
- * Files are prefixed with 000- to ensure the autoloader loads first.
+ *   define('MU_DISABLED_PLUGINS', ['security/two-factor-email-otp', 'disable/disable-comments']);
+ *   define('MU_DISABLED_PLUGINS', ['performance']); // a whole category
+ *
+ * A plugin that throws a Throwable while loading is skipped and reported in
+ * the admin instead of taking the whole site down.
  */
 class MU_Plugins_Autoloader {
 
-    /**
-     * Initialize the autoloader
-     */
+    /** @var string[] */
+    private static $loaded = [];
+
+    /** @var array<string,string> */
+    private static $failed = [];
+
     public static function init() {
         self::load_plugins();
 
-        // Add admin comment to show which mu-plugins are loaded
         if (is_admin()) {
+            add_action('admin_notices', [__CLASS__, 'show_failures']);
             add_action('admin_footer', [__CLASS__, 'show_loaded_plugins']);
         }
     }
 
     /**
-     * Load all PHP files from all subdirectories
+     * @return string[] normalised "category" and "category/file" identifiers
      */
+    private static function disabled_list() {
+        $list = defined('MU_DISABLED_PLUGINS') ? (array) MU_DISABLED_PLUGINS : [];
+        $list = (array) apply_filters('mu_disabled_plugins', $list);
+
+        return array_map(static function ($item) {
+            return strtolower(preg_replace('/\.php$/', '', trim((string) $item, '/ ')));
+        }, $list);
+    }
+
     private static function load_plugins() {
-        $base_dir = __DIR__;
-        $loaded = [];
-
-        // Get all subdirectories
-        $directories = glob($base_dir . '/*', GLOB_ONLYDIR);
-
+        $directories = glob(__DIR__ . '/*', GLOB_ONLYDIR);
         if (!$directories) {
             return;
         }
 
-        foreach ($directories as $directory) {
-            $files = glob($directory . '/*.php');
+        $disabled = self::disabled_list();
 
-            if (!$files) {
+        foreach ($directories as $directory) {
+            $category = basename($directory);
+            if (in_array(strtolower($category), $disabled, true)) {
                 continue;
             }
 
-            $category = basename($directory);
+            foreach ((array) glob($directory . '/*.php') as $file) {
+                $id = $category . '/' . basename($file, '.php');
+                if (in_array(strtolower($id), $disabled, true)) {
+                    continue;
+                }
 
-            foreach ($files as $file) {
-                require_once $file;
-                $loaded[] = $category . '/' . basename($file);
+                try {
+                    require_once $file;
+                    self::$loaded[] = $id;
+                } catch (\Throwable $e) {
+                    self::$failed[$id] = $e->getMessage();
+                    error_log(sprintf('[mu:autoloader] %s failed to load: %s', $id, $e->getMessage()));
+                }
             }
-        }
-
-        // Store loaded plugins for debugging
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            update_option('mu_plugins_loaded', $loaded, false);
         }
     }
 
-    /**
-     * Show loaded plugins in admin footer (only for administrators)
-     */
+    public static function show_failures() {
+        if (!self::$failed || !current_user_can('manage_options')) {
+            return;
+        }
+
+        echo '<div class="notice notice-error"><p><strong>MU-Plugins:</strong> these files failed to load and were skipped:</p><ul>';
+        foreach (self::$failed as $id => $message) {
+            echo '<li><code>' . esc_html($id) . '</code> &mdash; ' . esc_html($message) . '</li>';
+        }
+        echo '</ul></div>';
+    }
+
     public static function show_loaded_plugins() {
         if (!current_user_can('manage_options')) {
             return;
         }
 
-        $loaded = get_option('mu_plugins_loaded', []);
+        echo '<!-- MU-Plugins: ' . count(self::$loaded) . ' loaded -->';
+    }
 
-        if (empty($loaded)) {
-            return;
-        }
-
-        echo '<!-- MU-Plugins: ' . count($loaded) . ' loaded -->';
+    /**
+     * @return string[]
+     */
+    public static function loaded() {
+        return self::$loaded;
     }
 }
 
-// Initialize the autoloader
 MU_Plugins_Autoloader::init();

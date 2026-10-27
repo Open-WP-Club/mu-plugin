@@ -32,7 +32,7 @@ add_action(
 
       // Log the enumeration attempt
       if (defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
-        $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+        $ip = mu_get_client_ip();
         $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
         error_log("User enumeration attempt blocked - IP: {$ip}, User Agent: {$user_agent}");
       }
@@ -148,7 +148,7 @@ add_action(
     if (is_author() && is_feed()) {
       // Log the attempt
       if (defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
-        $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+        $ip = mu_get_client_ip();
         error_log("Author feed enumeration attempt blocked - IP: {$ip}");
       }
 

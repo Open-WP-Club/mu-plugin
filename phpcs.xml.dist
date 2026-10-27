@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="OpenWP Club MU plugins">
+    <description>Safety-focused checks. The code base is not formatted to WPCS, so style sniffs are intentionally left out.</description>
+
+    <file>mu-plugins</file>
+    <exclude-pattern>mu-plugins/index.php</exclude-pattern>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <rule ref="Generic.PHP.DisallowShortOpenTag"/>
+    <rule ref="Generic.PHP.ForbiddenFunctions">
+        <properties>
+            <property name="forbiddenFunctions" type="array">
+                <element key="eval" value="null"/>
+                <element key="create_function" value="null"/>
+                <element key="extract" value="null"/>
+                <element key="assert" value="null"/>
+                <element key="var_dump" value="null"/>
+                <element key="print_r" value="null"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="Generic.Files.ByteOrderMark"/>
+    <rule ref="Generic.PHP.DeprecatedFunctions"/>
+    <rule ref="Generic.CodeAnalysis.UnconditionalIfStatement"/>
+    <rule ref="Generic.CodeAnalysis.EmptyStatement"/>
+</ruleset>

@@ -16,11 +16,12 @@
 
 defined('ABSPATH') or die();
 
+// "processing" is reached by online payments and by offline gateways (BACS, COD, cheque) alike.
 add_action(
-    'woocommerce_payment_complete',
+    'woocommerce_order_status_processing',
     static function (int $order_id) {
         $order = wc_get_order($order_id);
-        if (!$order) {
+        if (!$order || !$order->is_paid() && !apply_filters('mu_wc_auto_complete_unpaid', false, $order)) {
             return;
         }
 

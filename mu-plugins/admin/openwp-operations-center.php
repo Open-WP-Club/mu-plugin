@@ -69,10 +69,16 @@ add_filter('mu_orphaned_post_meta_cleanup_mode', static function () {
 add_filter('mu_wc_order_retention_mode', static function () {
     return mu_operations_cleanup_mode();
 });
+add_filter('mu_wc_stale_order_cleanup_mode', static function () {
+    return mu_operations_cleanup_mode();
+});
+add_filter('mu_wc_session_cleanup_mode', static function () {
+    return mu_operations_cleanup_mode();
+});
 
 function mu_operations_log_sources()
 {
-    return [
+    return (array) apply_filters('mu_operations_log_sources', [
         'activity' => ['label' => 'Administrative activity', 'option' => 'mu_activity_audit_log'],
         'cron' => ['label' => 'Cron errors', 'option' => 'mu_cron_monitor_errors'],
         'mail' => ['label' => 'Mail failures', 'option' => 'mu_mail_monitor_failures'],
@@ -80,7 +86,7 @@ function mu_operations_log_sources()
         'failed_orders' => ['label' => 'Failed WooCommerce orders', 'option' => 'mu_wc_failed_orders'],
         'webhooks' => ['label' => 'WooCommerce webhook failures', 'option' => 'mu_wc_webhook_failures'],
         '404' => ['label' => '404 requests', 'option' => ''],
-    ];
+    ]);
 }
 
 /**
@@ -96,7 +102,7 @@ function mu_operations_log_rows($source)
     }
 
     if ('404' === $source) {
-        $file = WP_CONTENT_DIR . '/404-logs/404-' . gmdate('Y-m-d') . '.log';
+        $file = (function_exists('mu_404_log_dir') ? mu_404_log_dir() : WP_CONTENT_DIR . '/404-logs') . '/404-' . wp_date('Y-m-d') . '.log';
         if (!is_readable($file)) {
             return [];
         }
@@ -145,6 +151,9 @@ function mu_operations_log_rows($source)
             $details = 'order #' . absint($entry['order_id'] ?? 0) . ' · ' . sanitize_key((string) ($entry['payment_method'] ?? ''));
         } elseif ('webhooks' === $source) {
             $details = 'webhook #' . absint($entry['webhook_id'] ?? 0) . ' · ' . (float) ($entry['duration'] ?? 0) . 's';
+        } else {
+            // Sources registered through the mu_operations_log_sources filter.
+            $details = sanitize_text_field((string) ($entry['message'] ?? ''));
         }
 
         $rows[] = [
@@ -331,6 +340,7 @@ function mu_operations_render_overview()
             $status_rows['WooCommerce failures (24h)'] = $payments['recent_failed_orders'] . ' orders, ' . $payments['recent_webhook_failures'] . ' webhooks';
         }
     }
+    $status_rows = (array) apply_filters('mu_operations_status_rows', $status_rows);
     echo '<h2>System status</h2><table class="widefat striped"><tbody>';
     foreach ($status_rows as $label => $status) {
         echo '<tr><th style="width:240px">' . esc_html($label) . '</th><td>' . esc_html($status) . '</td></tr>';
@@ -353,6 +363,8 @@ function mu_operations_render_overview()
         'media' => ['label' => 'Unattached media', 'hook' => 'mu_delete_unattached_media', 'option' => 'mu_cleanup_unattached_media_report'],
         'meta' => ['label' => 'Orphaned post meta', 'hook' => 'mu_clean_orphaned_post_meta', 'option' => 'mu_cleanup_orphaned_meta_report'],
         'orders' => ['label' => 'Old WooCommerce orders', 'hook' => 'mu_wc_order_retention', 'option' => 'mu_cleanup_wc_orders_report'],
+        'stale_orders' => ['label' => 'Stale WooCommerce orders', 'hook' => 'mu_wc_stale_order_cleanup', 'option' => 'mu_cleanup_wc_stale_orders_report'],
+        'sessions' => ['label' => 'Expired WooCommerce sessions', 'hook' => 'mu_wc_session_clean', 'option' => 'mu_cleanup_wc_sessions_report'],
     ];
     echo '<table class="widefat striped"><thead><tr><th>Job</th><th>Last result</th><th>Action</th></tr></thead><tbody>';
     foreach ($jobs as $key => $job) {
@@ -518,7 +530,7 @@ add_action('admin_post_mu_operations_run_cleanup', static function () {
         wp_die('Forbidden', 'Forbidden', ['response' => 403]);
     }
     $job = isset($_POST['job']) ? sanitize_key(wp_unslash($_POST['job'])) : '';
-    $hooks = ['media' => 'mu_delete_unattached_media', 'meta' => 'mu_clean_orphaned_post_meta', 'orders' => 'mu_wc_order_retention'];
+    $hooks = ['media' => 'mu_delete_unattached_media', 'meta' => 'mu_clean_orphaned_post_meta', 'orders' => 'mu_wc_order_retention', 'stale_orders' => 'mu_wc_stale_order_cleanup', 'sessions' => 'mu_wc_session_clean'];
     if (isset($hooks[$job])) {
         do_action($hooks[$job]);
     }

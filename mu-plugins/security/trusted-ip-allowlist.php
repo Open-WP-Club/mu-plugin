@@ -55,7 +55,7 @@ function mu_ip_in_cidr(string $ip, string $cidr): bool
  */
 function mu_is_trusted_ip(): bool
 {
-    $ip      = $_SERVER['REMOTE_ADDR'] ?? '';
+    $ip      = mu_get_client_ip();
     $trusted = apply_filters('mu_trusted_ips', MU_TRUSTED_IPS);
 
     foreach ($trusted as $cidr) {

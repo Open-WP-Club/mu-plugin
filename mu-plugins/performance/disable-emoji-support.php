@@ -8,11 +8,13 @@
  * Description:       A utility plugin to disable emoji support.
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Version:           1.0.0.
+ * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0
  * Text Domain:       disable-emoji-support
  */
+
+defined('ABSPATH') or die();
 
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('admin_print_scripts', 'print_emoji_detection_script');
