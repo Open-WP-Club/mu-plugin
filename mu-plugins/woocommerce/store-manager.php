@@ -507,14 +507,17 @@ class MU_Store_Manager_Mode
     }
 
     /**
-     * Get count of low stock products
+     * Get count of low stock products.
+     *
+     * Asks WooCommerce for the totals only, instead of loading every matching ID.
      */
     private static function get_low_stock_count()
     {
         $low_stock_amount = absint(get_option('woocommerce_notify_low_stock_amount', 2));
 
         $low_stock = wc_get_products([
-            'limit'        => -1,
+            'limit'        => 1,
+            'paginate'     => true,
             'stock_status' => 'instock',
             'return'       => 'ids',
             'meta_query'   => [
@@ -528,34 +531,57 @@ class MU_Store_Manager_Mode
         ]);
 
         $out_of_stock = wc_get_products([
-            'limit'        => -1,
+            'limit'        => 1,
+            'paginate'     => true,
             'stock_status' => 'outofstock',
             'return'       => 'ids',
         ]);
 
-        return count($low_stock) + count($out_of_stock);
+        return (int) $low_stock->total + (int) $out_of_stock->total;
     }
 
     /**
-     * Get today's revenue
+     * Revenue of paid orders placed today, in the store's time zone.
      */
     private static function get_todays_revenue()
     {
-        $today_start = strtotime('today midnight');
-        $today_end = strtotime('tomorrow midnight') - 1;
+        global $wpdb;
 
-        $orders = wc_get_orders([
-            'limit'        => -1,
-            'status'       => ['completed', 'processing'],
-            'date_created' => $today_start . '...' . $today_end,
-        ]);
+        $today = new DateTimeImmutable('today', wp_timezone());
+        $hpos  = class_exists(\Automattic\WooCommerce\Utilities\OrderUtil::class)
+            && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 
-        $revenue = 0;
-        foreach ($orders as $order) {
-            $revenue += $order->get_total();
+        $query = self::revenue_query($wpdb, $hpos, $today->getTimestamp(), $today->modify('+1 day')->getTimestamp());
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Prepared in revenue_query().
+        return (float) $wpdb->get_var($query);
+    }
+
+    /**
+     * One SUM query over completed and processing orders created in [$from, $to),
+     * for the HPOS tables or for orders stored as posts.
+     *
+     * @param wpdb $db   Database.
+     * @param bool $hpos Whether orders are stored in the HPOS tables.
+     * @param int  $from Start, Unix time, included.
+     * @param int  $to   End, Unix time, excluded.
+     */
+    public static function revenue_query($db, bool $hpos, int $from, int $to): string
+    {
+        $statuses = ['wc-completed', 'wc-processing'];
+        $in       = implode(', ', array_fill(0, count($statuses), '%s'));
+
+        if ($hpos) {
+            $sql = "SELECT COALESCE(SUM(total_amount), 0) FROM {$db->prefix}wc_orders
+                WHERE type = 'shop_order' AND status IN ({$in}) AND date_created_gmt >= %s AND date_created_gmt < %s";
+        } else {
+            $sql = "SELECT COALESCE(SUM(CAST(t.meta_value AS DECIMAL(26,8))), 0) FROM {$db->posts} o
+                INNER JOIN {$db->postmeta} t ON t.post_id = o.ID AND t.meta_key = '_order_total'
+                WHERE o.post_type = 'shop_order' AND o.post_status IN ({$in}) AND o.post_date_gmt >= %s AND o.post_date_gmt < %s";
         }
 
-        return $revenue;
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Table names and placeholders only.
+        return $db->prepare($sql, ...array_merge($statuses, [gmdate('Y-m-d H:i:s', $from), gmdate('Y-m-d H:i:s', $to)]));
     }
 
     /**
