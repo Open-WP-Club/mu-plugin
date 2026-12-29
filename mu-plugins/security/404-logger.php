@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Logs 404 errors to a protected file for security monitoring and broken link detection. IP addresses are anonymized for GDPR compliance, writes are rate-limited per IP and log files are size-capped and rotated.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Adds a second authentication step after a successful password login. A 6-digit code is emailed to the user; the session is not created until the code is verified. Codes are stored hashed, limited to 5 attempts, and work with both username and e-mail logins.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.3.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

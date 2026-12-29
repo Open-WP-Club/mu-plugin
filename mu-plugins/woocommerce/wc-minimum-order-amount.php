@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Blocks checkout below a minimum cart subtotal set with MU_WC_MIN_ORDER (store currency). Does nothing when the constant is not defined. Works with the classic cart/checkout and shows a clear notice.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

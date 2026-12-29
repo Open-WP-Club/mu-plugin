@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Daily check of WordPress core files and wordpress.org-hosted plugins against the official checksums from api.wordpress.org. Unlike a plain hash diff it detects files that were already modified when the monitor was installed. Alerts by e-mail/webhook and reports in the Operations Center.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

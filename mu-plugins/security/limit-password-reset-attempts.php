@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Blocks an IP address after 5 password reset requests within an hour, preventing reset-form spam and mail-bombing of targeted accounts. Independent of Limit Login Attempts, which only covers failed logins. Reuses its 'mu_get_user_ip' filter for sites behind a trusted reverse proxy.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

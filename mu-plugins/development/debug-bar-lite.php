@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Shows page generation time, database query count and peak memory in the admin bar for administrators on non-production environments (or when MU_DEBUG_BAR is true). No extra queries, no JavaScript, no external requests.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

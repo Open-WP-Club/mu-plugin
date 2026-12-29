@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Deletes expired rows from the woocommerce_sessions table (and the matching wc_session transients) in bounded daily batches. The table can grow to millions of rows on sites hit by bots. Only counts expired rows (report mode) unless MU_CLEANUP_MODE is set to "delete".
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

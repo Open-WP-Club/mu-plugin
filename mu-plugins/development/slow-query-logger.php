@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Opt-in (define MU_SLOW_QUERY_LOG as true) logger that records database queries slower than a threshold (default 100 ms) together with the calling code path, to a protected file. Enables the query log only while active, so it is meant for short diagnosis sessions.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

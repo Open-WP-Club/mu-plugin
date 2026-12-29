@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Adds a configurable prefix and/or suffix to the order number shown in admin, emails, and the customer account area. Define MU_WC_ORDER_NUMBER_PREFIX and/or MU_WC_ORDER_NUMBER_SUFFIX in wp-config.php. The underlying order ID is unchanged.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.1
  * Author:            OpenWP Club
  * License:           Apache-2.0

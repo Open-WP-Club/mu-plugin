@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Sends all WordPress mail through an SMTP server defined by constants (MU_SMTP_HOST, MU_SMTP_PORT, MU_SMTP_USER, MU_SMTP_PASS, MU_SMTP_SECURE, MU_SMTP_FROM, MU_SMTP_FROM_NAME). Does nothing until MU_SMTP_HOST is defined, keeps credentials out of the database, and works with the Mail Delivery Monitor.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

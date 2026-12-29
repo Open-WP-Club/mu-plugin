@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Replaces the WordPress logo on the login page with your site logo, icon, or name. Links to your homepage instead of wordpress.org.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

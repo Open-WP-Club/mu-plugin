@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Writes a gzip-compressed SQL export of the WordPress tables to a protected folder right before any core/plugin/theme update runs, keeps the last 3, and never blocks the update if the export fails. Skips databases larger than MU_BACKUP_MAX_MB (default 512). Not a replacement for off-site backups.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

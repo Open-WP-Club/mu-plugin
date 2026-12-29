@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Disables or limits the Heartbeat API to reduce server load. Keeps it active only in the post editor where it's needed.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Removes the capabilities to install, delete and upload plugins and themes, while still allowing activation and updates. Meant for client sites where code changes go through version control. Narrower than DISALLOW_FILE_MODS, which also blocks updates.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

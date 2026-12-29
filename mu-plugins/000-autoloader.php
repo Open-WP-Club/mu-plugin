@@ -3,7 +3,7 @@
  * Plugin Name: MU-Plugins Autoloader
  * Description: Automatically loads all PHP files from all subdirectories
  * Requires at least: 6.6
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * Version: 2.1.0
  * Author: OpenWP Club
  * Author URI: https://openwpclub.com

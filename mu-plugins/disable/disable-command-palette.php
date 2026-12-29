@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Disables the Command Palette (Ctrl+K / Cmd+K) feature in the WordPress admin.
  * Requires at least: 6.3
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

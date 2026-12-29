@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Redirects all RSS and Atom feed URLs to the homepage. Use only on sites that have no blog or do not need syndication.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

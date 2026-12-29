@@ -3,7 +3,7 @@
  * Plugin Name: MU-Plugins Shared Helpers
  * Description: Shared helper functions (client IP, configuration, private log directories, rate limiting, alerts) used by the other MU plugins.
  * Requires at least: 6.6
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * Version: 1.0.0
  * Author: OpenWP Club
  * Author URI: https://openwpclub.com

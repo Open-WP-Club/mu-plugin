@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Stops card-testing bots by limiting checkout attempts and failed payments per IP (classic and block checkout/Store API). After 8 attempts in 10 minutes or 3 failed payments in an hour an IP is blocked for an hour, an alert is sent, and the events appear in the Operations Center. Thresholds: MU_CARD_TEST_ATTEMPTS, MU_CARD_TEST_FAILURES, MU_CARD_TEST_BLOCK_SECONDS.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

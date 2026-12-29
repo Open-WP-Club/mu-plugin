@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Limits REST API requests per IP to prevent abuse. 60 requests/minute for guests, 200 for authenticated users.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Daily cron job that SHA-256 hashes every .php file under wp-admin, wp-includes, wp-content/plugins, themes, mu-plugins and uploads (plus wp-config.php and .htaccess) and compares against the previous run. Alerts when files change; after a WordPress core/plugin/theme update the baseline is refreshed silently. Detects malware droppers and unauthorized file edits.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

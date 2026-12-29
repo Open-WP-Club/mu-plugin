@@ -5,7 +5,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Tracks WP-Cron runs and scheduling errors, and reports overdue or orphaned scheduled hooks without deleting them.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           2.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0
