@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Forces a single admin colour scheme for all users. Useful for white-label admin panels. Set MU_ADMIN_COLOR_SCHEME to any built-in slug (default, light, blue, coffee, ectoplasm, midnight, ocean, sunrise).
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

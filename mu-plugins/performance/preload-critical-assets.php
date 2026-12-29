@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Emits rel=preload hints for assets you list (usually the LCP image and the main web font) from the mu_preload_assets filter or the MU_PRELOAD_ASSETS constant, to improve Largest Contentful Paint. Uses same-origin URLs by default and never preloads on the admin.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

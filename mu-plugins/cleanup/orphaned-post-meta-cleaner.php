@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Reports orphaned post metadata weekly and deletes it in bounded batches only when MU_CLEANUP_MODE is set to delete.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           2.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

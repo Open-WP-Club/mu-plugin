@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Provides a simplified "Store Manager" view for WooCommerce users. Toggle between full WordPress admin and a decluttered, WooCommerce-focused interface via the admin bar.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

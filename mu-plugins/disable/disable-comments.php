@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Completely disables comments, trackbacks, and pingbacks across the entire site. Removes all comment-related functionality from admin.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

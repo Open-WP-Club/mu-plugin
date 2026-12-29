@@ -5,7 +5,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Serves an RFC 9116 security.txt file when MU_SECURITY_CONTACT is configured in wp-config.php.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

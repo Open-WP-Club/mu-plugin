@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Rewrites the frontend search WHERE clause to match post_title only, instead of scanning post_content and excerpt with LIKE. Reduces query cost on large catalogs/archives that don't need full-text search. Skip on sites where searching body content is required.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

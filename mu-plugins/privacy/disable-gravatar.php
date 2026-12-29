@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Replaces all Gravatar avatar requests with the local mystery-person image so no request is sent to gravatar.com. Prevents commenter/user emails being hashed and sent to a third party without consent (GDPR).
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

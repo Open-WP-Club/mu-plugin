@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Lets users enrol an authenticator app (Google Authenticator, Aegis, 1Password...) from their profile. Enrolled users must enter a 6-digit code at login; 8 one-time recovery codes are provided. Replaces the e-mail OTP for enrolled users. No third-party services are contacted.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

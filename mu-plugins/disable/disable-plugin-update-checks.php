@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Hides plugin updates and turns off plugin auto-updates. Useful for managed/frozen environments where updates are deployed through version control. WARNING: security patches are hidden too, so only use it when updates are applied some other way.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Sends a Content-Security-Policy-Report-Only header on the frontend and collects violation reports at /wp-json/mu/v1/csp-report so a real policy can be built without breaking the site. Nothing is blocked. Configure the policy with the mu_csp_report_only_policy filter or MU_CSP_POLICY.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

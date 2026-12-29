@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Daily check that finds managed-stock products with negative quantity, or with a status that contradicts the quantity (in stock at 0, out of stock above 0) - the typical symptom of a failed ERP/marketplace sync. Sends an alert listing up to 20 products and never edits stock.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

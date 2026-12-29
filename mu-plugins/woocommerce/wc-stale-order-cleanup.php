@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Reports abandoned pending/on-hold WooCommerce orders weekly and only trashes or deletes them when the cleanup mode is explicitly changed. Complements Safe WooCommerce Order Data Retention, which only covers terminal-status orders. Supports both HPOS and legacy post-based orders.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

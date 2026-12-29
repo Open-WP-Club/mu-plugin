@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Adds a developer signature comment to the website footer for attribution and contact purposes.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

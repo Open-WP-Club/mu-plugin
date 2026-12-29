@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Automatically transitions orders containing only virtual or downloadable products from 'processing' to 'completed' immediately after payment. Eliminates manual order management for digital-goods stores.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.1
  * Author:            OpenWP Club
  * License:           Apache-2.0

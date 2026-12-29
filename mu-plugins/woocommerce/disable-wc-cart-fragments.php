@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Prevents WooCommerce from enqueuing the cart-fragments AJAX script on pages where no cart interaction is possible, reducing unnecessary AJAX requests on every page load.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.1
  * Author:            OpenWP Club
  * License:           Apache-2.0

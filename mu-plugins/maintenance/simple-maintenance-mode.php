@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Simple maintenance mode that shows a branded page. Toggle by creating/deleting a .maintenance file in wp-content. Admins, wp-admin, wp-login, AJAX, WP-Cron and WP-CLI are never blocked. Drop a maintenance.php in wp-content to use your own template.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

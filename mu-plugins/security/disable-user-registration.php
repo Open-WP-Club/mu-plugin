@@ -3,7 +3,7 @@
  * Plugin Name:       Disable User Registration
  * Description:       Disables public WordPress self-registration through wp-login.php and the REST API without blocking users created by administrators, WooCommerce, or trusted integrations.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * Author URI:        https://openwpclub.com

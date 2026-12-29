@@ -5,7 +5,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Records bounded, privacy-safe wp_mail failures and shows administrators the latest sending status.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

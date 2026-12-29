@@ -5,7 +5,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Consolidates operational health, alerts, privacy-safe logs, retention controls, exports, and safe cleanup reports.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Removes the WooCommerce Marketing admin menu and disables marketing-related background cron events and HTTP calls to woocommerce.com. For stores that do not use Mailchimp or other WooCommerce marketing integrations.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.1
  * Author:            OpenWP Club
  * License:           Apache-2.0

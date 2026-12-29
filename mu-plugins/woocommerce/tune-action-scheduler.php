@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Shortens how long finished Action Scheduler rows are kept (default 7 days instead of 31), keeps the queue runner within safe time limits, and raises batch size moderately. All values can be overridden with MU_AS_RETENTION_DAYS, MU_AS_TIME_LIMIT, MU_AS_BATCH_SIZE and MU_AS_CONCURRENT_BATCHES.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

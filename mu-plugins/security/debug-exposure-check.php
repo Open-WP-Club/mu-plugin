@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Weekly (and on demand) requests debug.log, wp-config backups, .env, .git/HEAD and SQL dumps over HTTP and warns administrators when any of them is publicly readable. Uses only HEAD/GET requests to your own site.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

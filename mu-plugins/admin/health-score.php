@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Dashboard widget that scores the site 0-100 from practical checks: HTTPS, debug mode, file editing, PHP version, object cache, pending updates, default "admin" user, 2FA coverage, exposed files and open operational alerts. Each failed check explains how to fix it.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0
@@ -31,7 +31,7 @@ function mu_health_checks(): array
     $checks[] = ['label' => 'Site is served over HTTPS', 'ok' => is_ssl() || 'https' === wp_parse_url(home_url(), PHP_URL_SCHEME), 'weight' => 15, 'fix' => 'Install a certificate and set the site URLs to https://.'];
     $checks[] = ['label' => 'Debug output is off in production', 'ok' => 'production' !== wp_get_environment_type() || !(defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_DISPLAY') && WP_DEBUG_DISPLAY), 'weight' => 10, 'fix' => "Set WP_DEBUG_DISPLAY to false in wp-config.php."];
     $checks[] = ['label' => 'Theme/plugin file editor is disabled', 'ok' => defined('DISALLOW_FILE_EDIT') && DISALLOW_FILE_EDIT, 'weight' => 5, 'fix' => "define('DISALLOW_FILE_EDIT', true);"];
-    $checks[] = ['label' => 'PHP version is supported', 'ok' => version_compare(PHP_VERSION, '8.1', '>='), 'weight' => 10, 'fix' => 'Ask your host to move the site to PHP 8.2 or newer.'];
+    $checks[] = ['label' => 'PHP version is supported', 'ok' => version_compare(PHP_VERSION, '8.2', '>='), 'weight' => 10, 'fix' => 'Ask your host to move the site to PHP 8.2 or newer.'];
     $checks[] = ['label' => 'Persistent object cache works', 'ok' => !empty($cache['external']) && !empty($cache['working']), 'weight' => 5, 'fix' => 'Enable Redis/Memcached and the object-cache.php drop-in.'];
     $checks[] = ['label' => 'No pending updates', 'ok' => 0 === (int) ($updates['counts']['total'] ?? 0), 'weight' => 15, 'fix' => 'Apply the pending updates (or deploy them from version control).'];
     $checks[] = ['label' => 'No user named "admin"', 'ok' => !username_exists('admin'), 'weight' => 5, 'fix' => 'Create a differently named administrator and delete "admin".'];

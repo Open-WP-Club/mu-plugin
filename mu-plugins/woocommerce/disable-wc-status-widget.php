@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Removes the WooCommerce status dashboard widget from the WordPress admin dashboard, reducing noise for sites that use WooCommerce Analytics or a custom overview instead.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.1
  * Author:            OpenWP Club
  * License:           Apache-2.0

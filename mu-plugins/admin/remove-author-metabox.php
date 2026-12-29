@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Removes the author meta box from post and page edit screens in WordPress admin.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

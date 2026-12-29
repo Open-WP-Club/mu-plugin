@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Outputs <link rel="preconnect"> tags for configurable external origins. Reduces round-trip latency before the first byte of external resources. Configure via the 'mu_preconnect_origins' filter.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

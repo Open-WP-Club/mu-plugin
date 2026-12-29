@@ -5,7 +5,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Warns administrators about failed or overdue Action Scheduler jobs used by WooCommerce and its extensions.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

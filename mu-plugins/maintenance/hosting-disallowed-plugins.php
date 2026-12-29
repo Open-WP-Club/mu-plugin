@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Disallows plugins known to cause issues on managed hosting platforms. Based on popular hosting platforms.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.1.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

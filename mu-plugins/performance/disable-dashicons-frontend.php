@@ -3,7 +3,7 @@
  * Plugin Name: Disable Dashicons Frontend
  * Description: Remove Dashicons CSS from frontend for non-logged-in users to improve performance (saves ~40KB)
  * Requires at least: 6.6
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * Version: 1.0.0
  * Author: OpenWP Club
  * Author URI: https://openwpclub.com

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       On any environment that is not "production" (wp_get_environment_type), redirects every outgoing e-mail to MU_STAGING_EMAIL, or blocks it when none is set. Original recipients are kept in the subject line and a header so testing remains possible. Prevents staging copies from mailing customers.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

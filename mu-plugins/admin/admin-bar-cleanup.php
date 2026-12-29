@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Removes the WordPress logo menu, the comments bubble, the Customize link and the "Howdy" greeting from the admin bar. Hides the admin bar on the frontend for users without edit capabilities (customers, subscribers).
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

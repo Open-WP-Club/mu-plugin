@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Sends X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, and (over HTTPS) Strict-Transport-Security headers on every response. Never overwrites a header that the web server or another plugin already set. HSTS defaults to one year without includeSubDomains; opt in with the 'mu_hsts_header' filter.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.2.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Adds a SameSite attribute (default Lax) and the Secure flag over HTTPS to every cookie set during the request, including WordPress's auth and logged-in cookies, without touching core's auth cookie logic. Configure via the 'mu_cookie_samesite' filter.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

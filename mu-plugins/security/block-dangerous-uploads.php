@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Rejects uploads whose name contains a server-side script extension anywhere in the name (shell.php.jpg, x.phtml, .phar, .htaccess, .user.ini), and image uploads whose content starts with PHP code. Complements Block PHP Execution in Uploads.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

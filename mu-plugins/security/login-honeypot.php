@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Adds a hidden field and a form-render timestamp to wp-login.php. Bots that fill the hidden field or submit faster than 2 seconds are rejected before the password is checked, cutting brute-force noise without CAPTCHAs.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

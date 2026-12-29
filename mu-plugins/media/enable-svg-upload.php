@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Enables sanitized SVG uploads and Media Library previews. Still required on WordPress 7.1+, whose SVG Icon API does not enable SVG media uploads.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.2.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

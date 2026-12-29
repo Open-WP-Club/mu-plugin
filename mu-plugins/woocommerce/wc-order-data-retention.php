@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Reports old terminal WooCommerce orders monthly and only trashes or deletes them when the cleanup mode is explicitly changed.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           2.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0

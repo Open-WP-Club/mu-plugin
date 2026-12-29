@@ -7,7 +7,7 @@
  * Plugin URI:        https://openwpclub.com
  * Description:       Counts failed logins across all IPs and sends an e-mail/webhook alert when a spike suggests a distributed brute-force attack, and when an administrator logs in right after failed attempts. Stores a short event log shown in the Operations Center.
  * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Version:           1.0.0
  * Author:            OpenWP Club
  * License:           Apache-2.0
